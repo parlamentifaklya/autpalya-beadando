@@ -84,7 +84,7 @@ class Program
 
         Console.WriteLine(SorrendMegfigyelesszerint(autok.Values.ToList()));
 
-        // 3. feladat – LEGFORGALMASABB SZAKASZ (javított változat)
+        // 3. feladat
         (string, string) LegforgalmasabbSzakasz(List<Auto> megfigyelesek)
         {
             var szamlalo = new Dictionary<(int, int), int>();

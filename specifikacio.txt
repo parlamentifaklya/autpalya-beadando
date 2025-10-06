@@ -1,0 +1,126 @@
+Általános specifikáció
+
+Név: Autók megfigyelése
+
+Bemenet (Be):
+
+Egy sorban:
+H N
+
+H: az útszakasz megfigyelési helyeinek száma (egész szám)
+
+N: megfigyelések száma (egész szám)
+
+Ezután N darab sor, egy-egy megfigyelés:
+Rendszam Hely Ora Perc
+
+Rendszam: rendszám (string)
+
+Hely: megfigyelési hely száma (egész szám, 1 ≤ Hely ≤ H)
+
+Ora: megfigyelés órája (0 ≤ Óra ≤ 23)
+
+Perc: megfigyelés perce (0 ≤ Perc ≤ 59)
+
+Kimenet (Ki):
+
+Külön sorban:
+
+Az egyedi rendszámok száma
+
+Az autók sorrendje az első megfigyelésük alapján, valamint az általuk megtett időtartam (percben)
+
+Formátum: Rendszam1 Ido1 Rendszam2 Ido2 ...
+
+A legforgalmasabb szakasz két szomszédos megfigyelési hely alapján
+
+Formátum: Hely1 Hely2
+
+Előfeltétel (Előfelt.):
+
+A bemeneti adatok formailag helyesek.
+
+0 < H és 0 < N
+
+Minden Ora és Perc érték valid időpontot jelöl.
+
+Hely értékek 1 és H között vannak.
+
+Utófeltétel (Utófelt.):
+
+A program:
+
+Meghatározza az egyedi rendszámú autók számát.
+
+Kilistázza az autókat az első megfigyelésük sorrendjében, a megfigyelések közti időtartammal.
+
+Megállapítja, mely két egymást követő megfigyelési hely között volt a legtöbb áthaladás.
+
+A kimenet formátuma és sorrendje megfelel a specifikációnak.
+
+Modulok / feladatok specifikációi
+
+1. feladat – Egyedi rendszámok száma
+
+Be: List<Auto> megfigyelések listája
+Ki: int egyedi rendszámok száma
+
+Előfeltétel: A lista nem üres
+Utófeltétel:
+Ki = megfigyelesek.Select(a => a.Rendszam).Distinct().Count()
+
+2. feladat – Autók első megfigyelés szerinti sorrendje és útjuk időtartama
+
+Be: List<Auto>
+Ki: Soronként: Rendszam Ido (ahol Ido az első és utolsó megfigyelés közti idő különbség percben)
+
+Előfeltétel: Minden rendszámhoz legalább egy megfigyelés tartozik
+Utófeltétel:
+Minden autóra:
+
+Ido = utolsoMegfigyeles.OsszPerc - elsoMegfigyeles.OsszPerc
+
+Kimeneti lista elsoMegfigyeles.Ora, majd Perc szerint növekvően rendezve
+
+3. feladat – Legforgalmasabb szakasz meghatározása
+
+Be: List<Auto>
+Ki: Egy pár (Hely1, Hely2) amely két szomszédos helyet jelent
+
+Előfeltétel: Legalább két megfigyelés van minden autóról
+Utófeltétel:
+
+Meghatározza, mely szomszédos helypár (a, b) szerepel legtöbbször egymást követő megfigyelésekben.
+
+A választott (a, b) az, amelyre a legtöbb áthaladás történt (többször előfordult mint más szakaszok).
+
+Ha több ilyen van, a kisebb a alapján, majd kisebb b alapján választ.
+
+Adatszerkezetek
+
+Auto osztály:
+
+Rendszam – autó rendszáma
+
+MegfigyelesiHely – megfigyelés helye (string, de számként értelmezett)
+
+MegfigyelesOra, MegfigyelesPerc – megfigyelés időpontja
+
+OsszPerc – időpont átszámolva percekre (Ora * 60 + Perc)
+
+Példa bemenet:
+
+4 6
+ABC123 1 08 00
+ABC123 2 08 10
+DEF456 3 08 05
+DEF456 4 08 20
+ABC123 3 08 20
+XYZ789 1 07 50
+
+
+Várható kimenet:
+
+3
+XYZ789 0 ABC123 20 DEF456 15
+1 2
